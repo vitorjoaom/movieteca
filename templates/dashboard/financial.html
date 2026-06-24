@@ -1,0 +1,36 @@
+{% extends "dashboard/base.html" %}
+{% block title %}CineInsight — Financeiro{% endblock %}
+{% block nav_financial %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>💰 Análise Financeira</h1>
+  <p>Orçamento, bilheteria doméstica e worldwide, lucro e retorno sobre investimento</p>
+</div>
+
+<div class="insight-row">
+  <div class="insight-card">
+    <h4>🚀 Maior Multiplicador</h4>
+    <p>Filmes com orçamentos menores que <strong>$20M</strong> frequentemente retornam 5–10× o investimento, superando grandes blockbusters em ROI.</p>
+  </div>
+  <div class="insight-card">
+    <h4>🌍 Mercado Internacional</h4>
+    <p>A bilheteria worldwide é em média <strong>2–3× maior</strong> que a doméstica, tornando o apelo global decisivo para o sucesso financeiro.</p>
+  </div>
+  <div class="insight-card">
+    <h4>📉 Risco vs Retorno</h4>
+    <p>Filmes com alto orçamento têm variância enorme — alguns triplicam o investimento, outros mal recuperam os custos de produção.</p>
+  </div>
+</div>
+
+<div class="chart-grid single">
+  <div class="chart-card full">{{ charts.0 | safe }}</div>
+</div>
+<div class="chart-grid single">
+  <div class="chart-card full">{{ charts.1 | safe }}</div>
+</div>
+<div class="chart-grid">
+  <div class="chart-card">{{ charts.2 | safe }}</div>
+  <div class="chart-card">{{ charts.3 | safe }}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "dashboard/base.html" %}
+{% block title %}CineInsight — Gêneros{% endblock %}
+{% block nav_genres %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>🎭 Análise por Gênero</h1>
+  <p>Comparativo de volume, rating médio, bilheteria e ROI por gênero cinematográfico</p>
+</div>
+
+<div class="insight-row">
+  <div class="insight-card">
+    <h4>🏅 Gênero Mais Lucrativo</h4>
+    <p>Animação e Ação lideram em bilheteria média worldwide, com apelo de público muito amplo em todas as faixas etárias.</p>
+  </div>
+  <div class="insight-card">
+    <h4>⭐ Melhor Avaliado</h4>
+    <p>Drama e Biografia consistentemente atingem os ratings mais altos no IMDB — histórias reais tocam mais o público.</p>
+  </div>
+  <div class="insight-card">
+    <h4>📊 ROI vs Volume</h4>
+    <p>Gêneros de nicho como Romance e Terror podem ter ROI elevado com orçamentos menores, mesmo sem grande bilheteria.</p>
+  </div>
+</div>
+
+<div class="chart-grid">
+  <div class="chart-card">{{ charts.0 | safe }}</div>
+  <div class="chart-card">{{ charts.1 | safe }}</div>
+</div>
+<div class="chart-grid">
+  <div class="chart-card">{{ charts.2 | safe }}</div>
+  <div class="chart-card">{{ charts.3 | safe }}</div>
+</div>
+{% endblock %}

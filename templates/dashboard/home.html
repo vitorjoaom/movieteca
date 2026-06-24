@@ -1,0 +1,77 @@
+{% extends "dashboard/base.html" %}
+{% block title %}CineInsight — Visão Geral{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>🎬 Visão Geral — Dataset IMDB</h1>
+  <p>{{ kpis.total }} filmes analisados · Ratings, bilheteria, orçamento e audiência</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total de Filmes</div>
+    <div class="kpi-value">{{ kpis.total }}</div>
+    <div class="kpi-icon">🎥</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Rating Médio IMDB</div>
+    <div class="kpi-value">{{ kpis.rating_medio }}</div>
+    <div class="kpi-icon">⭐</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Bilheteria Total</div>
+    <div class="kpi-value">{{ kpis.bilheteria_total }}</div>
+    <div class="kpi-icon">💰</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Orçamento Total</div>
+    <div class="kpi-value">{{ kpis.orcamento_total }}</div>
+    <div class="kpi-icon">🏦</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">ROI Médio</div>
+    <div class="kpi-value">{{ kpis.roi_medio }}</div>
+    <div class="kpi-icon">📈</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total de Votos</div>
+    <div class="kpi-value">{{ kpis.votos_total }}</div>
+    <div class="kpi-icon">🗳️</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Duração Média</div>
+    <div class="kpi-value">{{ kpis.runtime_medio }}</div>
+    <div class="kpi-icon">⏱️</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Gêneros Únicos</div>
+    <div class="kpi-value">{{ kpis.generos }}</div>
+    <div class="kpi-icon">🎭</div>
+  </div>
+</div>
+
+<div class="insight-row">
+  <div class="insight-card">
+    <h4>🏆 Qualidade Alta</h4>
+    <p>Todos os filmes do dataset têm rating acima de <strong>7.0</strong> — uma seleção de produções aclamadas pela crítica e pelo público.</p>
+  </div>
+  <div class="insight-card">
+    <h4>💸 Retorno Impressionante</h4>
+    <p>Com ROI médio de <strong>{{ kpis.roi_medio }}</strong>, o conjunto mostra que filmes bem avaliados tendem a ser também rentáveis.</p>
+  </div>
+  <div class="insight-card">
+    <h4>🌍 Alcance Global</h4>
+    <p>A bilheteria worldwide supera amplamente a doméstica, evidenciando o forte apelo internacional dessas produções.</p>
+  </div>
+</div>
+
+<div class="chart-grid">
+  <div class="chart-card">{{ charts.0 | safe }}</div>
+  <div class="chart-card">{{ charts.1 | safe }}</div>
+</div>
+<div class="chart-grid">
+  <div class="chart-card">{{ charts.2 | safe }}</div>
+  <div class="chart-card">{{ charts.3 | safe }}</div>
+</div>
+{% endblock %}

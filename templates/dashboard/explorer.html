@@ -1,0 +1,126 @@
+{% extends "dashboard/base.html" %}
+{% block title %}CineInsight — Explorador{% endblock %}
+{% block nav_explorer %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>🔍 Explorador de Filmes</h1>
+  <p>{{ total }} filmes disponíveis · Filtre por gênero e ordene por qualquer coluna</p>
+</div>
+
+<form method="get" action="/explorer/">
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label>Gênero</label>
+      <select name="genre">
+        <option value="">Todos os gêneros</option>
+        {% for g in all_genres %}
+          <option value="{{ g }}" {% if g == sel_genre %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Ordenar por</label>
+      <select name="sort">
+        <option value="Rating"     {% if sort_by == "Rating" %}selected{% endif %}>Rating IMDB</option>
+        <option value="Worldwide"  {% if sort_by == "Worldwide" %}selected{% endif %}>Bilheteria Worldwide</option>
+        <option value="Budget"     {% if sort_by == "Budget" %}selected{% endif %}>Orçamento</option>
+        <option value="TotalVotes" {% if sort_by == "TotalVotes" %}selected{% endif %}>Total de Votos</option>
+        <option value="ROI"        {% if sort_by == "ROI" %}selected{% endif %}>ROI (%)</option>
+        <option value="Runtime_min"{% if sort_by == "Runtime_min" %}selected{% endif %}>Duração</option>
+      </select>
+    </div>
+    <div class="filter-group" style="flex-direction:row;gap:.5rem;align-items:flex-end">
+      <button type="submit" class="btn btn-primary">Filtrar</button>
+      <a href="/explorer/" class="btn btn-ghost">Limpar</a>
+    </div>
+  </div>
+</form>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Título</th>
+        <th>Ano</th>
+        <th>Gênero(s)</th>
+        <th>Rating ⭐</th>
+        <th>MetaCritic</th>
+        <th>Votos</th>
+        <th>Orçamento</th>
+        <th>Bilheteria WW</th>
+        <th>ROI</th>
+        <th>Duração</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in filmes %}
+      <tr>
+        <td style="color:var(--muted);font-size:0.75rem">{{ forloop.counter }}</td>
+        <td><strong style="color:var(--text)">{{ f.Title_clean }}</strong></td>
+        <td style="color:var(--muted)">
+          {% if f.Year == "—" %}—{% else %}{{ f.Year|floatformat:0 }}{% endif %}
+        </td>
+        <td>
+          {% if f.genre_y != "—" %}
+            <span class="badge badge-genre">{{ f.genre_y }}</span>
+          {% else %}—{% endif %}
+        </td>
+        <td>
+          {% if f.Rating != "—" %}
+            {% if f.Rating >= 8.0 %}
+              <span class="badge badge-high">{{ f.Rating }}</span>
+            {% elif f.Rating >= 7.5 %}
+              <span class="badge badge-mid">{{ f.Rating }}</span>
+            {% else %}
+              <span class="badge badge-low">{{ f.Rating }}</span>
+            {% endif %}
+          {% else %}—{% endif %}
+        </td>
+        <td style="color:var(--muted)">
+          {% if f.MetaCritic != "—" %}{{ f.MetaCritic|floatformat:0 }}{% else %}—{% endif %}
+        </td>
+        <td style="color:var(--muted)">
+          {% if f.TotalVotes != "—" %}{{ f.TotalVotes|floatformat:0 }}{% else %}—{% endif %}
+        </td>
+        <td>
+          {% if f.Budget != "—" %}
+            <span style="color:var(--muted)">$</span>{{ f.Budget|floatformat:0 }}
+          {% else %}—{% endif %}
+        </td>
+        <td style="font-weight:600">
+          {% if f.Worldwide != "—" %}
+            <span style="color:var(--green)">$</span>{{ f.Worldwide|floatformat:0 }}
+          {% else %}—{% endif %}
+        </td>
+        <td>
+          {% if f.ROI != "—" %}
+            {% if f.ROI >= 200 %}
+              <span class="badge badge-high">{{ f.ROI|floatformat:0 }}%</span>
+            {% elif f.ROI >= 0 %}
+              <span class="badge badge-mid">{{ f.ROI|floatformat:0 }}%</span>
+            {% else %}
+              <span class="badge badge-low">{{ f.ROI|floatformat:0 }}%</span>
+            {% endif %}
+          {% else %}—{% endif %}
+        </td>
+        <td style="color:var(--muted)">
+          {% if f.Runtime_min != "—" %}{{ f.Runtime_min|floatformat:0 }} min{% else %}—{% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="11" style="text-align:center;padding:2.5rem;color:var(--muted)">
+          Nenhum filme encontrado para o filtro selecionado.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p style="color:var(--muted);font-size:0.78rem;margin-top:0.75rem;text-align:right">
+  {{ total }} resultado{{ total|pluralize:"s" }} · ordenado por <strong style="color:var(--text)">{{ sort_by }}</strong>
+</p>
+{% endblock %}

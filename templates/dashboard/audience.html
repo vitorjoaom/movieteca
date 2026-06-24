@@ -1,0 +1,37 @@
+{% extends "dashboard/base.html" %}
+{% block title %}CineInsight — Audiência{% endblock %}
+{% block nav_audience %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>👥 Análise de Audiência</h1>
+  <p>Votos por faixa etária, gênero, localização e comparação IMDB vs MetaCritic</p>
+</div>
+
+<div class="insight-row">
+  <div class="insight-card">
+    <h4>🧑 Faixa Dominante</h4>
+    <p>O público de <strong>18–29 anos</strong> é responsável pela maior parte dos votos no IMDB, refletindo o perfil demográfico da plataforma.</p>
+  </div>
+  <div class="insight-card">
+    <h4>⚥ Voto Masculino vs Feminino</h4>
+    <p>Homens votam significativamente mais que mulheres no IMDB, mas filmes com alta votação feminina tendem a ter ratings mais altos.</p>
+  </div>
+  <div class="insight-card">
+    <h4>🎭 IMDB vs MetaCritic</h4>
+    <p>Há correlação positiva entre os dois scores, mas divergências significativas — críticos e público nem sempre concordam.</p>
+  </div>
+</div>
+
+<div class="chart-grid">
+  <div class="chart-card">{{ charts.0 | safe }}</div>
+  <div class="chart-card">{{ charts.2 | safe }}</div>
+</div>
+<div class="chart-grid single">
+  <div class="chart-card full">{{ charts.1 | safe }}</div>
+</div>
+<div class="chart-grid">
+  <div class="chart-card">{{ charts.3 | safe }}</div>
+  <div class="chart-card">{{ charts.4 | safe }}</div>
+</div>
+{% endblock %}
